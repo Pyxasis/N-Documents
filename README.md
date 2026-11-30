@@ -111,22 +111,6 @@ Restart the server or reload the plugin after editing the config. The new docume
 
 Back up the `N-Documents` data directory before moving or reinstalling a server. Updating the DLL does not erase saved files.
 
-## Building from source
-
-Open `N-Documents.csproj` in Visual Studio and build the Release configuration, or run MSBuild directly:
-
-```text
-MSBuild N-Documents.csproj /p:Configuration=Release /p:Platform=x64 /p:ServerPath="C:\path\to\scp-sl-server"
-```
-
-The DLL is written to `bin\Release\N-Documents.dll`. Add `/p:InstallPlugin=true` to copy it into the EXILED plugin folder after building:
-
-```text
-MSBuild N-Documents.csproj /p:Configuration=Release /p:Platform=x64 /p:ServerPath="C:\path\to\scp-sl-server" /p:InstallPlugin=true
-```
-
-The project references the server and EXILED assemblies already installed on the machine; those third-party binaries are not included in this repository. No helper build script is required.
-
 ## Support
 
 When reporting a problem, include the N-Documents version, EXILED version, SCP:SL server version, and the relevant EXILED error log. Do not include player IP addresses, authentication tokens, or other private server data.

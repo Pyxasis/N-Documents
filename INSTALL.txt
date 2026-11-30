@@ -12,13 +12,3 @@ N-DOCUMENTS 2.1.1 - INSTALL
 
 The DLL is the only required file. config-example.yml is included as a reference
 for adding custom SCP documents.
-
-Useful commands:
-  .createoc       Create a character
-  .oclist         List your characters
-  .ocfile 1       Spawn character file 1
-  .createdoc      Create a general RP document
-  .doclist        List your RP documents
-  .docfile 1      Spawn RP document 1
-  .scplist        List SCP archive files
-  .scpfile 173    Spawn the SCP-173 archive file
