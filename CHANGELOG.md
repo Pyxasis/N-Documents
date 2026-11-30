@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1
+
+- Removed PowerShell. Shouldn't code while high as fuck - noted ;D
+- Added a normal C# project and a `build.cmd` that builds and installs the plugin directly.
+
 ## 2.1.0
 
 - Added 27 short SCP archive files covering the normal roster, SCP items, environmental anomalies, event SCPs, and SCP-3114.

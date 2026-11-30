@@ -18,7 +18,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 
 ## Requirements
 
-- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.1.0)
+- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.1.1)
 
 ## Quick installation
 
@@ -28,7 +28,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 4. Copy the DLL to the EXILED plugins folder:
    - Windows: `%AppData%\EXILED\Plugins`
    - Linux: `~/.config/EXILED/Plugins`
-5. Start the server and confirm that `N-Documents v2.1.0` appears in the EXILED load log.
+5. Start the server and confirm that `N-Documents v2.1.1` appears in the EXILED load log.
 
 No dependency DLLs need to be copied beside N-Documents after EXILED is installed.
 
@@ -113,13 +113,19 @@ Back up the `N-Documents` data directory before moving or reinstalling a server.
 
 ## Building from source
 
-On Windows, install the SCP:SL dedicated server and EXILED, then run:
+Open Command Prompt in the project folder and run:
 
-```powershell
-.\build.ps1 -ServerPath 'C:\path\to\scp-sl-server'
+```bat
+build.cmd "C:\path\to\scp-sl-server"
 ```
 
-Add `-Install` to copy the result to `%AppData%\EXILED\Plugins`. The build uses the server and EXILED assemblies already installed on your machine; those third-party binaries are not redistributed in this repository.
+The DLL is written to `bin\Release\N-Documents.dll`. To build and copy it into the EXILED plugin folder in one step, add `install`:
+
+```bat
+build.cmd "C:\path\to\scp-sl-server" install
+```
+
+You can also open `N-Documents.csproj` in Visual Studio or build it directly with MSBuild. The project references the server and EXILED assemblies already installed on the machine; those third-party binaries are not included in this repository.
 
 ## Support
 

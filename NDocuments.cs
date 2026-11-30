@@ -18,8 +18,8 @@ using UnityEngine;
 [assembly: AssemblyDescription("Character identities and physical roleplay documents for SCP:SL")]
 [assembly: AssemblyCompany("Pyxasis")]
 [assembly: AssemblyProduct("N-Documents")]
-[assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.1.1.0")]
+[assembly: AssemblyFileVersion("2.1.1.0")]
 
 namespace NDocuments
 {
@@ -103,7 +103,7 @@ namespace NDocuments
 
         public override string Name { get { return "N-Documents"; } }
         public override string Author { get { return "Pyxasis"; } }
-        public override Version Version { get { return new Version(2, 1, 0); } }
+        public override Version Version { get { return new Version(2, 1, 1); } }
 
         public override void OnEnabled()
         {

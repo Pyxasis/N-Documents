@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{2A1EFBB7-59EA-4A86-BE3D-A91E00D81F45}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>NDocuments</RootNamespace>
+    <AssemblyName>N-Documents</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ServerPath Condition=" '$(ServerPath)' == '' ">$(MSBuildProjectDirectory)\..\scp-sl-server</ServerPath>
+    <ManagedPath>$(ServerPath)\SCPSL_Data\Managed</ManagedPath>
+    <ExiledApiPath>$(APPDATA)\SCP Secret Laboratory\LabAPI\dependencies\global\Exiled.API.dll</ExiledApiPath>
+    <ExiledEventsPath>$(APPDATA)\EXILED\Plugins\Exiled.Events.dll</ExiledEventsPath>
+    <InstallPlugin Condition=" '$(InstallPlugin)' == '' ">false</InstallPlugin>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Exiled.API">
+      <HintPath>$(ExiledApiPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Exiled.Events">
+      <HintPath>$(ExiledEventsPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CommandSystem.Core">
+      <HintPath>$(ManagedPath)\CommandSystem.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror">
+      <HintPath>$(ManagedPath)\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ManagedPath)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(ManagedPath)\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LabApi">
+      <HintPath>$(ManagedPath)\LabApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="NDocuments.cs" />
+    <Compile Include="Documents.cs" />
+    <Compile Include="ScpArchive.cs" />
+  </ItemGroup>
+
+  <Target Name="CheckDependencies" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ServerPath)')" Text="SCP:SL server folder not found: $(ServerPath)" />
+    <Error Condition="!Exists('$(ExiledApiPath)')" Text="Exiled.API.dll not found. Install EXILED first." />
+    <Error Condition="!Exists('$(ExiledEventsPath)')" Text="Exiled.Events.dll not found. Install EXILED first." />
+  </Target>
+
+  <Target Name="InstallToExiled" AfterTargets="Build" Condition=" '$(InstallPlugin)' == 'true' ">
+    <MakeDir Directories="$(APPDATA)\EXILED\Plugins" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(APPDATA)\EXILED\Plugins" />
+    <Message Text="Installed $(TargetFileName) to $(APPDATA)\EXILED\Plugins" Importance="high" />
+  </Target>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
