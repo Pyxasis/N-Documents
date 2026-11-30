@@ -1,0 +1,15 @@
+# Build output
+*.dll
+*.pdb
+bin/
+obj/
+
+# IDE and user files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local server/runtime data
+Configs/
+Logs/
