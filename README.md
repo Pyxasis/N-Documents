@@ -12,7 +12,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 - The full formatted file is shown to whoever holds it
 - Persistent records stored by Steam user ID
 - Remote Admin tools for listing or removing another online player's records
-- A built-in archive covering playable, item, environmental, and event SCPs
+- A built-in Foundation archive covering contained subjects, anomalous objects, site anomalies, and restricted records
 - Short SCP files that can be spawned and handed to other players
 - Extra SCP files can be added or overridden from the EXILED config
 
@@ -86,7 +86,7 @@ n_documents:
   - is_enabled: false
     id: '999'
     title: SCP-999
-    category: SAFE ENTITY
+    category: SAFE // HUMANOID ANOMALY
     issued_by: SITE-02 RESEARCH DIVISION
     body: Write a short summary here.
     notes: Write a short handling note here.
@@ -101,7 +101,7 @@ Copy the example under `custom_scp_documents`, change its fields, and set `is_en
   - is_enabled: true
     id: '999'
     title: SCP-999
-    category: SAFE ENTITY
+    category: SAFE // HUMANOID ANOMALY
     issued_by: SITE-02 RESEARCH DIVISION
     body: A friendly gelatinous entity that improves morale through direct contact.
     notes: Interaction is allowed under staff supervision.

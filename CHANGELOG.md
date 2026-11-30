@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+- Reworked SCP files to read like in-universe Foundation records.
+- Removed game-facing labels such as playable, event, admin-spawn, and roleplay document.
+- Replaced the document footers with Site-02 archival handling notices.
+- Commands and document IDs are unchanged.
+
 ## 2.1.1
 
 - Removed PowerShell. Shouldn't code while high as fuck - noted ;D

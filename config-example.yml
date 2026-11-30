@@ -5,7 +5,7 @@ custom_scp_documents:
 - is_enabled: false
   id: '999'
   title: SCP-999
-  category: SAFE ENTITY
+  category: SAFE // HUMANOID ANOMALY
   issued_by: SITE-02 RESEARCH DIVISION
   body: Write a short summary here.
   notes: Write a short handling note here.

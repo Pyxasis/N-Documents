@@ -1,4 +1,4 @@
-N-DOCUMENTS 2.1.1 - INSTALL
+N-DOCUMENTS 2.2.0 - INSTALL
 
 1. Copy N-Documents.dll into:
    Windows: %AppData%\EXILED\Plugins
