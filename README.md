@@ -15,7 +15,6 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 
 ## Requirements
 
-- [SCP: Secret Laboratory Dedicated Server](https://en.scpslgame.com/index.php?title=Guide_for_server_owners)
 - [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.0.0)
 
 LabAPI is supplied with the SCP:SL server. Project MER, MERToolbox, CedMod, and NWAPI plugins are **not** required.
