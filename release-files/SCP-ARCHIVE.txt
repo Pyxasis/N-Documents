@@ -1,0 +1,21 @@
+N-DOCUMENTS SCP ARCHIVE
+
+Use .scplist in the client console to view the archive.
+Use .scpfile <number> to spawn a physical copy.
+
+PLAYABLE
+049, 049-2, 079, 096, 106, 173, 939
+
+ITEMS
+Anti-Cola, 018, 127, 207, 244, 268, 500, 1344, 1509, 1576, 1853, 2176
+
+ENVIRONMENTAL
+330, 914
+
+EVENT / ADMIN
+021-J, 559, 956, 1507, 2536, 3114
+
+Examples:
+  .scpfile 173
+  .scpfile SCP-049
+  .scpfile anti-cola

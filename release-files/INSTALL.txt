@@ -1,0 +1,24 @@
+N-DOCUMENTS 2.1.1 - INSTALL
+
+1. Copy N-Documents.dll into:
+   Windows: %AppData%\EXILED\Plugins
+   Linux:   ~/.config/EXILED/Plugins
+
+2. Restart the SCP:SL server.
+
+3. EXILED creates the plugin config automatically at:
+   Windows: %AppData%\EXILED\Configs\Plugins\n_documents\<server-port>.yml
+   Linux:   ~/.config/EXILED/Configs/Plugins/n_documents/<server-port>.yml
+
+The DLL is the only required file. config-example.yml is included as a reference
+for adding custom SCP documents.
+
+Useful commands:
+  .createoc       Create a character
+  .oclist         List your characters
+  .ocfile 1       Spawn character file 1
+  .createdoc      Create a general RP document
+  .doclist        List your RP documents
+  .docfile 1      Spawn RP document 1
+  .scplist        List SCP archive files
+  .scpfile 173    Spawn the SCP-173 archive file
