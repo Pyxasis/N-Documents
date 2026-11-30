@@ -3,7 +3,7 @@
 ## 2.1.1
 
 - Removed PowerShell. Shouldn't code while high as fuck - noted ;D
-- Added a normal C# project and a `build.cmd` that builds and installs the plugin directly.
+- Removed the helper build scripts entirely and added a normal C# project file.
 
 ## 2.1.0
 

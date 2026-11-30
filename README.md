@@ -113,19 +113,19 @@ Back up the `N-Documents` data directory before moving or reinstalling a server.
 
 ## Building from source
 
-Open Command Prompt in the project folder and run:
+Open `N-Documents.csproj` in Visual Studio and build the Release configuration, or run MSBuild directly:
 
-```bat
-build.cmd "C:\path\to\scp-sl-server"
+```text
+MSBuild N-Documents.csproj /p:Configuration=Release /p:Platform=x64 /p:ServerPath="C:\path\to\scp-sl-server"
 ```
 
-The DLL is written to `bin\Release\N-Documents.dll`. To build and copy it into the EXILED plugin folder in one step, add `install`:
+The DLL is written to `bin\Release\N-Documents.dll`. Add `/p:InstallPlugin=true` to copy it into the EXILED plugin folder after building:
 
-```bat
-build.cmd "C:\path\to\scp-sl-server" install
+```text
+MSBuild N-Documents.csproj /p:Configuration=Release /p:Platform=x64 /p:ServerPath="C:\path\to\scp-sl-server" /p:InstallPlugin=true
 ```
 
-You can also open `N-Documents.csproj` in Visual Studio or build it directly with MSBuild. The project references the server and EXILED assemblies already installed on the machine; those third-party binaries are not included in this repository.
+The project references the server and EXILED assemblies already installed on the machine; those third-party binaries are not included in this repository. No helper build script is required.
 
 ## Support
 
