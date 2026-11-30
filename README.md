@@ -2,6 +2,20 @@
 
 N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Players can create multiple original characters and general-purpose RP documents, turn them into transferable physical files, and read a clean dossier overlay by holding the item.
 
+## In-game examples
+
+### General RP document
+
+![General RP document displayed in-game](assets/screenshots/general-document.jpg)
+
+### SCP archive file
+
+![SCP archive file displayed in-game](assets/screenshots/scp-archive.jpg)
+
+### Character file
+
+![Character identity file displayed in-game](assets/screenshots/character-file.jpg)
+
 ## Features
 
 - Guided character creation with name, age, pronouns, occupation, appearance, personality, backstory, and notes
@@ -18,7 +32,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 
 ## Requirements
 
-- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.1.1)
+- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.2.1)
 
 ## Quick installation
 
@@ -28,7 +42,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 4. Copy the DLL to the EXILED plugins folder:
    - Windows: `%AppData%\EXILED\Plugins`
    - Linux: `~/.config/EXILED/Plugins`
-5. Start the server and confirm that `N-Documents v2.1.1` appears in the EXILED load log.
+5. Start the server and confirm that `N-Documents v2.2.1` appears in the EXILED load log.
 
 No dependency DLLs need to be copied beside N-Documents after EXILED is installed.
 
