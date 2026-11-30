@@ -36,7 +36,8 @@ if ($missing) {
     /reference:$netstandard `
     /reference:$labApi `
     (Join-Path $PSScriptRoot 'NDocuments.cs') `
-    (Join-Path $PSScriptRoot 'Documents.cs')
+    (Join-Path $PSScriptRoot 'Documents.cs') `
+    (Join-Path $PSScriptRoot 'ScpArchive.cs')
 
 if ($LASTEXITCODE -ne 0) { throw "C# compiler failed with exit code $LASTEXITCODE" }
 

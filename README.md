@@ -12,10 +12,13 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 - The full formatted file is shown to whoever holds it
 - Persistent records stored by Steam user ID
 - Remote Admin tools for listing or removing another online player's records
+- A built-in archive covering playable, item, environmental, and event SCPs
+- Short SCP files that can be spawned and handed to other players
+- Extra SCP files can be added or overridden from the EXILED config
 
 ## Requirements
 
-- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.0.0)
+- [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases) (the version used to build and test 2.1.0)
 
 ## Quick installation
 
@@ -25,7 +28,7 @@ N-Documents is an EXILED plugin for SCP: Secret Laboratory roleplay servers. Pla
 4. Copy the DLL to the EXILED plugins folder:
    - Windows: `%AppData%\EXILED\Plugins`
    - Linux: `~/.config/EXILED/Plugins`
-5. Start the server and confirm that `N-Documents v2.0.0` appears in the EXILED load log.
+5. Start the server and confirm that `N-Documents v2.1.0` appears in the EXILED load log.
 
 No dependency DLLs need to be copied beside N-Documents after EXILED is installed.
 
@@ -48,6 +51,10 @@ Commands are entered in the client console (open it with the backtick/tilde key)
 | `.docfile 1` | Receive general document 1 |
 | `.docedit 1` | Edit general document 1 |
 | `.docremove 1 confirm` | Permanently delete general document 1 |
+| `.scplist` | List the built-in and custom SCP archive files |
+| `.scpfile 173` | Spawn and equip the short SCP-173 archive file |
+
+SCP files accept the number with or without the prefix, so `.scpfile 173` and `.scpfile SCP-173` both work. The file is a blank keycard with no door permissions. Whoever holds it can read it.
 
 ## Remote Admin commands
 
@@ -75,7 +82,32 @@ n_documents:
   is_enabled: true
   debug: false
   dossier_display_seconds: 3600
+  custom_scp_documents:
+  - is_enabled: false
+    id: '999'
+    title: SCP-999
+    category: SAFE ENTITY
+    issued_by: SITE-02 RESEARCH DIVISION
+    body: Write a short summary here.
+    notes: Write a short handling note here.
 ```
+
+### Adding an SCP file
+
+Copy the example under `custom_scp_documents`, change its fields, and set `is_enabled` to `true`. Keep `body` and `notes` short so the document stays readable in-game.
+
+```yaml
+  custom_scp_documents:
+  - is_enabled: true
+    id: '999'
+    title: SCP-999
+    category: SAFE ENTITY
+    issued_by: SITE-02 RESEARCH DIVISION
+    body: A friendly gelatinous entity that improves morale through direct contact.
+    notes: Interaction is allowed under staff supervision.
+```
+
+Restart the server or reload the plugin after editing the config. The new document will appear in `.scplist` and can be spawned with `.scpfile 999`. Reusing a built-in ID replaces that built-in file with the configured version.
 
 Back up the `N-Documents` data directory before moving or reinstalling a server. Updating the DLL does not erase saved files.
 

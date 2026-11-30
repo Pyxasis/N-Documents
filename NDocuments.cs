@@ -18,22 +18,47 @@ using UnityEngine;
 [assembly: AssemblyDescription("Character identities and physical roleplay documents for SCP:SL")]
 [assembly: AssemblyCompany("Pyxasis")]
 [assembly: AssemblyProduct("N-Documents")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyFileVersion("2.1.0.0")]
 
 namespace NDocuments
 {
+    public sealed class CustomScpDocumentConfig
+    {
+        public bool IsEnabled { get; set; }
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public string Category { get; set; }
+        public string IssuedBy { get; set; }
+        public string Body { get; set; }
+        public string Notes { get; set; }
+    }
+
     public sealed class Config : IConfig
     {
         public bool IsEnabled { get; set; }
         public bool Debug { get; set; }
         public float DossierDisplaySeconds { get; set; }
+        public List<CustomScpDocumentConfig> CustomScpDocuments { get; set; }
 
         public Config()
         {
             IsEnabled = true;
             Debug = false;
             DossierDisplaySeconds = 3600f;
+            CustomScpDocuments = new List<CustomScpDocumentConfig>
+            {
+                new CustomScpDocumentConfig
+                {
+                    IsEnabled = false,
+                    Id = "999",
+                    Title = "SCP-999",
+                    Category = "SAFE ENTITY",
+                    IssuedBy = "SITE-02 RESEARCH DIVISION",
+                    Body = "Write a short summary here.",
+                    Notes = "Write a short handling note here.",
+                },
+            };
         }
     }
 
@@ -78,7 +103,7 @@ namespace NDocuments
 
         public override string Name { get { return "N-Documents"; } }
         public override string Author { get { return "Pyxasis"; } }
-        public override Version Version { get { return new Version(2, 0, 0); } }
+        public override Version Version { get { return new Version(2, 1, 0); } }
 
         public override void OnEnabled()
         {
@@ -91,10 +116,11 @@ namespace NDocuments
                 "EXILED", "Configs", "N-Documents", "Documents");
             Directory.CreateDirectory(RecordsPath);
             Directory.CreateDirectory(DocumentsPath);
+            ReloadCustomScpFiles();
             changedItemHandler = new CustomEventHandler<ChangedItemEventArgs>(OnChangedItem);
             Exiled.Events.Handlers.Player.ChangedItem += changedItemHandler;
             base.OnEnabled();
-            Log.Info("N-Documents loaded. Character and general RP documents are available.");
+            Log.Info("N-Documents loaded. Character, RP, and SCP archive documents are available.");
         }
 
         public override void OnDisabled()
@@ -106,6 +132,7 @@ namespace NDocuments
             DocumentDrafts.Clear();
             DocumentEditDrafts.Clear();
             Dossiers.Clear();
+            CustomScpFiles.Clear();
             Instance = null;
             base.OnDisabled();
         }
@@ -123,6 +150,16 @@ namespace NDocuments
             }
 
             DossierReference dossier = Dossiers[ev.Item.Serial];
+            if (dossier.Kind == "scp")
+            {
+                DocumentRecord archiveFile;
+                if (!TryGetScpFile(dossier.RecordId, out archiveFile))
+                    ev.Player.ShowHint("<color=#e57373>This archive file is unreadable.</color>", 5f);
+                else
+                    ev.Player.ShowHint(FormatDocument(archiveFile), Config.DossierDisplaySeconds);
+                return;
+            }
+
             if (dossier.Kind == "document")
             {
                 DocumentRecord document;
