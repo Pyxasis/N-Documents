@@ -89,10 +89,6 @@ On Windows, install the SCP:SL dedicated server and EXILED, then run:
 
 Add `-Install` to copy the result to `%AppData%\EXILED\Plugins`. The build uses the server and EXILED assemblies already installed on your machine; those third-party binaries are not redistributed in this repository.
 
-## Compatibility
-
-Release 2.0.0 targets EXILED 9.15.3 and the SCP:SL server version current at build time. SCP:SL or EXILED updates can break binary compatibility, so use the matching release and check the server console after updating either dependency.
-
 ## Support
 
 When reporting a problem, include the N-Documents version, EXILED version, SCP:SL server version, and the relevant EXILED error log. Do not include player IP addresses, authentication tokens, or other private server data.
