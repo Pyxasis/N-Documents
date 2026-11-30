@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1
+
+- Fixed quotation marks appearing as `&quot;` in character files and RP documents.
+- Angle brackets are still sanitized so document text cannot inject formatting tags.
+
 ## 2.2.0
 
 - Reworked SCP files to read like in-universe Foundation records.
