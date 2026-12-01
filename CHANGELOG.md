@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0
+
+- Added Remote Admin commands to list saved files and issue character files or RP documents.
+- Added `ocadmin listall`, `ocadmin list`, `ocadmin getoc`, and `ocadmin getdoc`.
+
 ## 2.2.1
 
 - Fixed quotation marks appearing as `&quot;` in character files and RP documents.

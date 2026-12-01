@@ -68,16 +68,26 @@ Commands are entered in the client console (open it with the backtick/tilde key)
 | `.scplist` | List the built-in and custom SCP archive files |
 | `.scpfile 173` | Spawn and equip the short SCP-173 archive file |
 
+### Remote Admin archive retrieval
+
+Admins with the native `PermissionsManagement` permission can retrieve saved files through the archive list:
+
+| Command | What it does |
+| --- | --- |
+| `ocadmin listall` | Lists every saved owner as a numbered entry |
+| `ocadmin list 1` | Lists character files and RP documents for owner 1 |
+| `ocadmin getoc 1 2 3` | Gives owner 1's character file 2 to connected player 3 |
+| `ocadmin getdoc 1 2 3` | Gives owner 1's RP document 2 to connected player 3 |
+
+The owner number comes from `ocadmin listall`; the recipient must be connected so the physical card can be placed in their inventory.
+
 SCP files accept the number with or without the prefix, so `.scpfile 173` and `.scpfile SCP-173` both work. The file is a blank keycard with no door permissions. Whoever holds it can read it.
 
-## Remote Admin commands
-
-These commands require SCP:SL's native `PermissionsManagement` permission. The target must be online and can be specified with a player ID or exact name.
+Existing removal commands also use the owner number from `ocadmin listall`:
 
 ```text
-ocadmin list <player>
-ocadmin removeoc <player> <record number> confirm
-ocadmin removedoc <player> <record number> confirm
+ocadmin removeoc <owner number> <record number> confirm
+ocadmin removedoc <owner number> <record number> confirm
 ```
 
 ## Data and configuration
